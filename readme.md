@@ -6,7 +6,7 @@ It covers 11 endpoints, from authentication and search to ticketing, voids and r
 
 ## Run it
 
-Requires Node.js 22.12 or later.
+Requires Node.js 20.19+ or 22.12+.
 
 ```bash
 npm install
