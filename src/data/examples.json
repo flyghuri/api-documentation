@@ -1,0 +1,1718 @@
+{
+  "auth-token": {
+    "method": "POST",
+    "path": "/api/v1/auth/token",
+    "request": {
+      "email": "you@example.com",
+      "password": "your-password",
+      "api_key": "fgk_your_api_key"
+    },
+    "response": {
+      "status": "success",
+      "message": "Access token generated successfully.",
+      "code": 200,
+      "data": {
+        "accessToken": "fgt_your_access_token",
+        "tokenType": "Bearer",
+        "expiresIn": "2026-12-15T13:33:21.034927"
+      },
+      "metaData": {
+        "info": {
+          "timestamp": "2026-12-15T13:03:21.034944",
+          "apiVersion": "v1",
+          "responseTime": "476.64ms"
+        }
+      },
+      "links": {
+        "documentation": "https://documentation.flyghuri.com"
+      }
+    }
+  },
+  "search": {
+    "method": "POST",
+    "path": "/api/v1/flight/search",
+    "request": {
+      "tripType": "OneWay",
+      "adult": 1,
+      "child": 1,
+      "infant": 1,
+      "kid": 1,
+      "class": "Economy",
+      "itineraries": [
+        {
+          "origin": "DAC",
+          "destination": "DXB",
+          "date": "2026-12-18"
+        }
+      ]
+    },
+    "response": {
+      "status": "success",
+      "message": "Flight search completed successfully.",
+      "code": 200,
+      "data": {
+        "count": 1,
+        "flights": [
+          {
+            "offerId": "18acc669-b4ed-4721-b9c7-e86831f0ac13",
+            "offerItemId": "d17c4476ae5a",
+            "isRefundable": true,
+            "refundableMessage": "Refundable",
+            "legs": [
+              {
+                "marketingAirline": {
+                  "code": "BG",
+                  "name": "Biman Bangladesh Airlines"
+                },
+                "operatingAirline": {
+                  "code": "BG",
+                  "name": "Biman Bangladesh Airlines"
+                },
+                "origin": {
+                  "code": "DAC",
+                  "airport": "Dhaka Shahjalal International Airport",
+                  "city": "Dhaka",
+                  "country": "Bangladesh"
+                },
+                "destination": {
+                  "code": "DXB",
+                  "airport": "Dubai International Airport",
+                  "city": "Dubai",
+                  "country": "United Arab Emirates"
+                },
+                "transits": [],
+                "segments": [
+                  {
+                    "marketingAirline": {
+                      "code": "BG",
+                      "name": "Biman Bangladesh Airlines"
+                    },
+                    "operatingAirline": {
+                      "code": "BG",
+                      "name": "Biman Bangladesh Airlines"
+                    },
+                    "flightNumber": "BG 247",
+                    "aircraft": {
+                      "code": "788",
+                      "model": null
+                    },
+                    "origin": {
+                      "code": "DAC",
+                      "airport": "Dhaka Shahjalal International Airport",
+                      "city": "Dhaka",
+                      "country": "Bangladesh"
+                    },
+                    "destination": {
+                      "code": "DXB",
+                      "airport": "Dubai International Airport",
+                      "city": "Dubai",
+                      "country": "United Arab Emirates"
+                    },
+                    "departureDateTime": {
+                      "date": "2026-12-18",
+                      "time": "18:35:00",
+                      "localTime": "18:35"
+                    },
+                    "arrivalDateTime": {
+                      "date": "2026-12-19",
+                      "time": "00:30:00",
+                      "localTime": "00:30"
+                    },
+                    "originTerminal": "-",
+                    "destinationTerminal": "-",
+                    "bookingClass": "K",
+                    "cabin": "Economy",
+                    "flightTime": 475,
+                    "transitTime": null,
+                    "seatsAvailable": null,
+                    "baggage": [
+                      {
+                        "weight": 30,
+                        "pieceCount": 1,
+                        "unit": "kg",
+                        "baggageType": "Checked In",
+                        "passengerTypeCode": "ADT"
+                      },
+                      {
+                        "weight": 7,
+                        "pieceCount": 1,
+                        "unit": "kg",
+                        "baggageType": "Carry On",
+                        "passengerTypeCode": "ADT"
+                      },
+                      {
+                        "weight": 30,
+                        "pieceCount": 1,
+                        "unit": "kg",
+                        "baggageType": "Checked In",
+                        "passengerTypeCode": "CHD"
+                      },
+                      {
+                        "weight": 7,
+                        "pieceCount": 1,
+                        "unit": "kg",
+                        "baggageType": "Carry On",
+                        "passengerTypeCode": "CHD"
+                      },
+                      {
+                        "weight": 30,
+                        "pieceCount": 1,
+                        "unit": "kg",
+                        "baggageType": "Checked In",
+                        "passengerTypeCode": "KID"
+                      },
+                      {
+                        "weight": 7,
+                        "pieceCount": 1,
+                        "unit": "kg",
+                        "baggageType": "Carry On",
+                        "passengerTypeCode": "KID"
+                      },
+                      {
+                        "weight": 10,
+                        "pieceCount": 1,
+                        "unit": "kg",
+                        "baggageType": "Checked In",
+                        "passengerTypeCode": "INF"
+                      },
+                      {
+                        "weight": 0,
+                        "pieceCount": 1,
+                        "unit": "kg",
+                        "baggageType": "Carry On",
+                        "passengerTypeCode": "INF"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "passengerFares": [
+              {
+                "currencyCode": "BDT",
+                "baseFareAmount": 32739,
+                "taxAmount": 10705,
+                "commissionAmount": 1964,
+                "ait": 130,
+                "totalAmount": 41610,
+                "passengerTypeCode": "ADT",
+                "taxes": [
+                  {
+                    "code": "BD",
+                    "amount": 500,
+                    "description": "EMBARKATION FEE"
+                  },
+                  {
+                    "code": "OW",
+                    "amount": 2500,
+                    "description": "DOMESTIC AND INTERNATIONAL EXCISE DUTY TAX"
+                  },
+                  {
+                    "code": "P7",
+                    "amount": 1236,
+                    "description": "AIRPORT DEVELOPMENT FEE"
+                  },
+                  {
+                    "code": "P8",
+                    "amount": 1236,
+                    "description": "PASSENGER SECURITY FEE"
+                  },
+                  {
+                    "code": "UT",
+                    "amount": 4000,
+                    "description": "TRAVEL TAX"
+                  },
+                  {
+                    "code": "ZR",
+                    "amount": 169,
+                    "description": "INTERNATIONAL ADVANCED PASSENGER INFORMATION FEE ARRIVALS"
+                  },
+                  {
+                    "code": "E5",
+                    "amount": 446,
+                    "description": "VALUE ADDED TAX"
+                  },
+                  {
+                    "code": "YQ",
+                    "amount": 618,
+                    "description": null
+                  }
+                ]
+              },
+              {
+                "currencyCode": "BDT",
+                "baseFareAmount": 24585,
+                "taxAmount": 8705,
+                "commissionAmount": 1475,
+                "ait": 100,
+                "totalAmount": 31915,
+                "passengerTypeCode": "CHD",
+                "taxes": [
+                  {
+                    "code": "BD",
+                    "amount": 500,
+                    "description": "EMBARKATION FEE"
+                  },
+                  {
+                    "code": "OW",
+                    "amount": 2500,
+                    "description": "DOMESTIC AND INTERNATIONAL EXCISE DUTY TAX"
+                  },
+                  {
+                    "code": "P7",
+                    "amount": 1236,
+                    "description": "AIRPORT DEVELOPMENT FEE"
+                  },
+                  {
+                    "code": "P8",
+                    "amount": 1236,
+                    "description": "PASSENGER SECURITY FEE"
+                  },
+                  {
+                    "code": "UT",
+                    "amount": 2000,
+                    "description": "TRAVEL TAX"
+                  },
+                  {
+                    "code": "ZR",
+                    "amount": 169,
+                    "description": "INTERNATIONAL ADVANCED PASSENGER INFORMATION FEE ARRIVALS"
+                  },
+                  {
+                    "code": "E5",
+                    "amount": 446,
+                    "description": "VALUE ADDED TAX"
+                  },
+                  {
+                    "code": "YQ",
+                    "amount": 618,
+                    "description": null
+                  }
+                ]
+              },
+              {
+                "currencyCode": "BDT",
+                "baseFareAmount": 24585,
+                "taxAmount": 6705,
+                "commissionAmount": 1475,
+                "ait": 94,
+                "totalAmount": 29909,
+                "passengerTypeCode": "KID",
+                "taxes": [
+                  {
+                    "code": "BD",
+                    "amount": 500,
+                    "description": "EMBARKATION FEE"
+                  },
+                  {
+                    "code": "OW",
+                    "amount": 2500,
+                    "description": "DOMESTIC AND INTERNATIONAL EXCISE DUTY TAX"
+                  },
+                  {
+                    "code": "P7",
+                    "amount": 1236,
+                    "description": "AIRPORT DEVELOPMENT FEE"
+                  },
+                  {
+                    "code": "P8",
+                    "amount": 1236,
+                    "description": "PASSENGER SECURITY FEE"
+                  },
+                  {
+                    "code": "ZR",
+                    "amount": 169,
+                    "description": "INTERNATIONAL ADVANCED PASSENGER INFORMATION FEE ARRIVALS"
+                  },
+                  {
+                    "code": "E5",
+                    "amount": 446,
+                    "description": "VALUE ADDED TAX"
+                  },
+                  {
+                    "code": "YQ",
+                    "amount": 618,
+                    "description": null
+                  }
+                ]
+              },
+              {
+                "currencyCode": "BDT",
+                "baseFareAmount": 8154,
+                "taxAmount": 2843,
+                "commissionAmount": 489,
+                "ait": 33,
+                "totalAmount": 10541,
+                "passengerTypeCode": "INF",
+                "taxes": [
+                  {
+                    "code": "P7",
+                    "amount": 1236,
+                    "description": "AIRPORT DEVELOPMENT FEE"
+                  },
+                  {
+                    "code": "P8",
+                    "amount": 1236,
+                    "description": "PASSENGER SECURITY FEE"
+                  },
+                  {
+                    "code": "E5",
+                    "amount": 371,
+                    "description": "VALUE ADDED TAX"
+                  }
+                ]
+              }
+            ],
+            "totalFare": {
+              "currencyCode": "BDT",
+              "baseFareAmount": 90063,
+              "taxAmount": 28958,
+              "commissionAmount": 5404,
+              "ait": 357,
+              "totalAmount": 113975
+            },
+            "brandedFares": []
+          }
+        ]
+      },
+      "metaData": {
+        "info": {
+          "timestamp": "2026-12-15T13:05:49.324712",
+          "apiVersion": "v1",
+          "responseTime": "1.65s"
+        }
+      },
+      "links": {
+        "documentation": "https://documentation.flyghuri.com"
+      }
+    }
+  },
+  "price": {
+    "method": "POST",
+    "path": "/api/v1/flight/price/{offerId}/{offerItemId}",
+    "request": null,
+    "response": {
+      "status": "success",
+      "message": "Flight price retrieved successfully.",
+      "code": 200,
+      "data": {
+        "offerId": "18acc669-b4ed-4721-b9c7-e86831f0ac13",
+        "offerItemId": "d17c4476ae5a",
+        "isRefundable": true,
+        "refundableMessage": "Refundable",
+        "legs": [
+          {
+            "marketingAirline": {
+              "code": "BG",
+              "name": "Biman Bangladesh Airlines"
+            },
+            "operatingAirline": {
+              "code": "BG",
+              "name": "Biman Bangladesh Airlines"
+            },
+            "origin": {
+              "code": "DAC",
+              "airport": "Dhaka Shahjalal International Airport",
+              "city": "Dhaka",
+              "country": "Bangladesh"
+            },
+            "destination": {
+              "code": "DXB",
+              "airport": "Dubai International Airport",
+              "city": "Dubai",
+              "country": "United Arab Emirates"
+            },
+            "transits": [],
+            "segments": [
+              {
+                "marketingAirline": {
+                  "code": "BG",
+                  "name": "Biman Bangladesh Airlines"
+                },
+                "operatingAirline": {
+                  "code": "BG",
+                  "name": "Biman Bangladesh Airlines"
+                },
+                "flightNumber": "BG 247",
+                "aircraft": {
+                  "code": "788",
+                  "model": null
+                },
+                "origin": {
+                  "code": "DAC",
+                  "airport": "Dhaka Shahjalal International Airport",
+                  "city": "Dhaka",
+                  "country": "Bangladesh"
+                },
+                "destination": {
+                  "code": "DXB",
+                  "airport": "Dubai International Airport",
+                  "city": "Dubai",
+                  "country": "United Arab Emirates"
+                },
+                "departureDateTime": {
+                  "date": "2026-12-18",
+                  "time": "18:35:00",
+                  "localTime": "18:35"
+                },
+                "arrivalDateTime": {
+                  "date": "2026-12-19",
+                  "time": "00:30:00",
+                  "localTime": "00:30"
+                },
+                "originTerminal": "-",
+                "destinationTerminal": "-",
+                "bookingClass": "K",
+                "cabin": "Economy",
+                "flightTime": 475,
+                "transitTime": null,
+                "seatsAvailable": null,
+                "baggage": [
+                  {
+                    "weight": 30,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Checked In",
+                    "passengerTypeCode": "ADT"
+                  },
+                  {
+                    "weight": 7,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Carry On",
+                    "passengerTypeCode": "ADT"
+                  },
+                  {
+                    "weight": 30,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Checked In",
+                    "passengerTypeCode": "CHD"
+                  },
+                  {
+                    "weight": 7,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Carry On",
+                    "passengerTypeCode": "CHD"
+                  },
+                  {
+                    "weight": 30,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Checked In",
+                    "passengerTypeCode": "KID"
+                  },
+                  {
+                    "weight": 7,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Carry On",
+                    "passengerTypeCode": "KID"
+                  },
+                  {
+                    "weight": 10,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Checked In",
+                    "passengerTypeCode": "INF"
+                  },
+                  {
+                    "weight": 0,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Carry On",
+                    "passengerTypeCode": "INF"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "passengerFares": [
+          {
+            "currencyCode": "BDT",
+            "baseFareAmount": 32739,
+            "taxAmount": 10705,
+            "commissionAmount": 1964,
+            "ait": 130,
+            "totalAmount": 41610,
+            "passengerTypeCode": "ADT",
+            "taxes": [
+              {
+                "code": "BD",
+                "amount": 500,
+                "description": "EMBARKATION FEE"
+              },
+              {
+                "code": "OW",
+                "amount": 2500,
+                "description": "DOMESTIC AND INTERNATIONAL EXCISE DUTY TAX"
+              },
+              {
+                "code": "P7",
+                "amount": 1236,
+                "description": "AIRPORT DEVELOPMENT FEE"
+              },
+              {
+                "code": "P8",
+                "amount": 1236,
+                "description": "PASSENGER SECURITY FEE"
+              },
+              {
+                "code": "UT",
+                "amount": 4000,
+                "description": "TRAVEL TAX"
+              },
+              {
+                "code": "ZR",
+                "amount": 169,
+                "description": "INTERNATIONAL ADVANCED PASSENGER INFORMATION FEE ARRIVALS"
+              },
+              {
+                "code": "E5",
+                "amount": 446,
+                "description": "VALUE ADDED TAX"
+              },
+              {
+                "code": "YQ",
+                "amount": 618,
+                "description": null
+              }
+            ]
+          },
+          {
+            "currencyCode": "BDT",
+            "baseFareAmount": 24585,
+            "taxAmount": 8705,
+            "commissionAmount": 1475,
+            "ait": 100,
+            "totalAmount": 31915,
+            "passengerTypeCode": "CHD",
+            "taxes": [
+              {
+                "code": "BD",
+                "amount": 500,
+                "description": "EMBARKATION FEE"
+              },
+              {
+                "code": "OW",
+                "amount": 2500,
+                "description": "DOMESTIC AND INTERNATIONAL EXCISE DUTY TAX"
+              },
+              {
+                "code": "P7",
+                "amount": 1236,
+                "description": "AIRPORT DEVELOPMENT FEE"
+              },
+              {
+                "code": "P8",
+                "amount": 1236,
+                "description": "PASSENGER SECURITY FEE"
+              },
+              {
+                "code": "UT",
+                "amount": 2000,
+                "description": "TRAVEL TAX"
+              },
+              {
+                "code": "ZR",
+                "amount": 169,
+                "description": "INTERNATIONAL ADVANCED PASSENGER INFORMATION FEE ARRIVALS"
+              },
+              {
+                "code": "E5",
+                "amount": 446,
+                "description": "VALUE ADDED TAX"
+              },
+              {
+                "code": "YQ",
+                "amount": 618,
+                "description": null
+              }
+            ]
+          },
+          {
+            "currencyCode": "BDT",
+            "baseFareAmount": 24585,
+            "taxAmount": 6705,
+            "commissionAmount": 1475,
+            "ait": 94,
+            "totalAmount": 29909,
+            "passengerTypeCode": "KID",
+            "taxes": [
+              {
+                "code": "BD",
+                "amount": 500,
+                "description": "EMBARKATION FEE"
+              },
+              {
+                "code": "OW",
+                "amount": 2500,
+                "description": "DOMESTIC AND INTERNATIONAL EXCISE DUTY TAX"
+              },
+              {
+                "code": "P7",
+                "amount": 1236,
+                "description": "AIRPORT DEVELOPMENT FEE"
+              },
+              {
+                "code": "P8",
+                "amount": 1236,
+                "description": "PASSENGER SECURITY FEE"
+              },
+              {
+                "code": "ZR",
+                "amount": 169,
+                "description": "INTERNATIONAL ADVANCED PASSENGER INFORMATION FEE ARRIVALS"
+              },
+              {
+                "code": "E5",
+                "amount": 446,
+                "description": "VALUE ADDED TAX"
+              },
+              {
+                "code": "YQ",
+                "amount": 618,
+                "description": null
+              }
+            ]
+          },
+          {
+            "currencyCode": "BDT",
+            "baseFareAmount": 8154,
+            "taxAmount": 2843,
+            "commissionAmount": 489,
+            "ait": 33,
+            "totalAmount": 10541,
+            "passengerTypeCode": "INF",
+            "taxes": [
+              {
+                "code": "P7",
+                "amount": 1236,
+                "description": "AIRPORT DEVELOPMENT FEE"
+              },
+              {
+                "code": "P8",
+                "amount": 1236,
+                "description": "PASSENGER SECURITY FEE"
+              },
+              {
+                "code": "E5",
+                "amount": 371,
+                "description": "VALUE ADDED TAX"
+              }
+            ]
+          }
+        ],
+        "totalFare": {
+          "currencyCode": "BDT",
+          "baseFareAmount": 90063,
+          "taxAmount": 28958,
+          "commissionAmount": 5404,
+          "ait": 357,
+          "totalAmount": 113975
+        }
+      },
+      "metaData": {
+        "info": {
+          "timestamp": "2026-12-15T13:05:49.324712",
+          "apiVersion": "v1",
+          "responseTime": "1.65s"
+        }
+      },
+      "links": {
+        "documentation": "https://documentation.flyghuri.com"
+      }
+    }
+  },
+  "book": {
+    "method": "POST",
+    "path": "/api/v1/flight/book/{offerId}/{offerItemId}",
+    "request": {
+      "travelers": [
+        {
+          "title": "MR",
+          "firstName": "JOHN",
+          "lastName": "DOE",
+          "gender": "MALE",
+          "dateOfBirth": "1990-01-04",
+          "nationality": "BD",
+          "travelerType": "ADT",
+          "passportNumber": "A00000001",
+          "passportExpiryDate": "2030-01-01"
+        },
+        {
+          "title": "MR",
+          "firstName": "ALEX",
+          "lastName": "MORGAN",
+          "gender": "MALE",
+          "dateOfBirth": "2016-10-10",
+          "nationality": "BD",
+          "travelerType": "CHD",
+          "passportNumber": "A00000002",
+          "passportExpiryDate": "2030-01-01"
+        },
+        {
+          "title": "MR",
+          "firstName": "OLIVER",
+          "lastName": "SMITH",
+          "gender": "MALE",
+          "dateOfBirth": "2022-01-02",
+          "nationality": "BD",
+          "travelerType": "KID",
+          "passportNumber": "A00000003",
+          "passportExpiryDate": "2030-01-01"
+        },
+        {
+          "title": "MR",
+          "firstName": "LIAM",
+          "lastName": "ANDERSON",
+          "gender": "MALE",
+          "dateOfBirth": "2025-01-02",
+          "nationality": "BD",
+          "travelerType": "INF",
+          "passportNumber": "A00000004",
+          "passportExpiryDate": "2030-01-01"
+        }
+      ],
+      "contact": {
+        "email": "john.doe@example.com",
+        "phoneCode": "880",
+        "phoneNumber": "12345678"
+      }
+    },
+    "response": {
+      "status": "success",
+      "message": "Flight booked successfully.",
+      "code": 200,
+      "data": {
+        "bookingId": "FGB-0000000001",
+        "status": "ON_HOLD",
+        "paymentStatus": "UNPAID",
+        "airlinePnr": null,
+        "pnr": "ABC001",
+        "tripType": "ONE WAY",
+        "cabinClass": "ECONOMY",
+        "ticketTimeLimit": null,
+        "ticketIssueDate": null,
+        "createdAt": "2026-12-15T13:10:11.596544",
+        "contact": {
+          "email": "john.doe@example.com",
+          "phoneCode": "880",
+          "phoneNumber": "12345678"
+        },
+        "legs": [
+          {
+            "origin": {
+              "code": "DAC",
+              "airport": "Dhaka Shahjalal International Airport",
+              "city": "Dhaka",
+              "country": "Bangladesh"
+            },
+            "destination": {
+              "code": "DXB",
+              "airport": "Dubai International Airport",
+              "city": "Dubai",
+              "country": "United Arab Emirates"
+            },
+            "departureDateTime": {
+              "date": "2026-12-18",
+              "time": "18:35:00",
+              "localTime": "18:35"
+            },
+            "arrivalDateTime": {
+              "date": "2026-12-19",
+              "time": "00:30:00",
+              "localTime": "00:30"
+            },
+            "segments": [
+              {
+                "marketingAirline": {
+                  "code": "BG",
+                  "name": "Biman Bangladesh Airlines"
+                },
+                "operatingAirline": {
+                  "code": "BG",
+                  "name": "Biman Bangladesh Airlines"
+                },
+                "flightNumber": "247",
+                "aircraft": {
+                  "code": "788",
+                  "model": null
+                },
+                "origin": {
+                  "code": "DAC",
+                  "airport": "Dhaka Shahjalal International Airport",
+                  "city": "Dhaka",
+                  "country": "Bangladesh"
+                },
+                "destination": {
+                  "code": "DXB",
+                  "airport": "Dubai International Airport",
+                  "city": "Dubai",
+                  "country": "United Arab Emirates"
+                },
+                "departureDateTime": {
+                  "date": "2026-12-18",
+                  "time": "18:35:00",
+                  "localTime": "18:35"
+                },
+                "arrivalDateTime": {
+                  "date": "2026-12-19",
+                  "time": "00:30:00",
+                  "localTime": "00:30"
+                },
+                "originTerminal": "-",
+                "destinationTerminal": "-",
+                "bookingClass": "K",
+                "cabin": "Economy",
+                "flightTime": 475
+              }
+            ]
+          }
+        ],
+        "passengerFares": [
+          {
+            "currency": "BDT",
+            "baseFareAmount": 32739,
+            "taxAmount": 10705,
+            "commission": 1964,
+            "ait": 130,
+            "totalAmount": 41610,
+            "passengerType": "ADT"
+          },
+          {
+            "currency": "BDT",
+            "baseFareAmount": 24585,
+            "taxAmount": 8705,
+            "commission": 1475,
+            "ait": 100,
+            "totalAmount": 31915,
+            "passengerType": "CHD"
+          },
+          {
+            "currency": "BDT",
+            "baseFareAmount": 24585,
+            "taxAmount": 6705,
+            "commission": 1475,
+            "ait": 94,
+            "totalAmount": 29909,
+            "passengerType": "KID"
+          },
+          {
+            "currency": "BDT",
+            "baseFareAmount": 8154,
+            "taxAmount": 2843,
+            "commission": 489,
+            "ait": 33,
+            "totalAmount": 10541,
+            "passengerType": "INF"
+          }
+        ],
+        "totalFare": {
+          "currency": "BDT",
+          "baseFareAmount": 90063,
+          "taxAmount": 28958,
+          "commission": 5403,
+          "ait": 357,
+          "totalAmount": 113975
+        },
+        "travelers": [
+          {
+            "title": "MR",
+            "firstName": "JOHN",
+            "lastName": "DOE",
+            "gender": "MALE",
+            "dateOfBirth": "1990-01-04",
+            "travelerType": "ADT",
+            "nationality": "BD",
+            "passportNumber": "A00000001",
+            "passportExpiryDate": "2030-01-01",
+            "ticketNumber": null,
+            "ssr": [
+              {
+                "origin": "DAC",
+                "destination": "DXB",
+                "baggage": [
+                  {
+                    "weight": 30,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Checked In"
+                  },
+                  {
+                    "weight": 7,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Carry On"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "MR",
+            "firstName": "ALEX",
+            "lastName": "MORGAN",
+            "gender": "MALE",
+            "dateOfBirth": "2016-10-10",
+            "travelerType": "CHD",
+            "nationality": "BD",
+            "passportNumber": "A00000002",
+            "passportExpiryDate": "2030-01-01",
+            "ticketNumber": null,
+            "ssr": [
+              {
+                "origin": "DAC",
+                "destination": "DXB",
+                "baggage": [
+                  {
+                    "weight": 30,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Checked In"
+                  },
+                  {
+                    "weight": 7,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Carry On"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "MR",
+            "firstName": "OLIVER",
+            "lastName": "SMITH",
+            "gender": "MALE",
+            "dateOfBirth": "2022-01-02",
+            "travelerType": "KID",
+            "nationality": "BD",
+            "passportNumber": "A00000003",
+            "passportExpiryDate": "2030-01-01",
+            "ticketNumber": null,
+            "ssr": [
+              {
+                "origin": "DAC",
+                "destination": "DXB",
+                "baggage": [
+                  {
+                    "weight": 30,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Checked In"
+                  },
+                  {
+                    "weight": 7,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Carry On"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "MR",
+            "firstName": "LIAM",
+            "lastName": "ANDERSON",
+            "gender": "MALE",
+            "dateOfBirth": "2025-01-02",
+            "travelerType": "INF",
+            "nationality": "BD",
+            "passportNumber": "A00000004",
+            "passportExpiryDate": "2030-01-01",
+            "ticketNumber": null,
+            "ssr": [
+              {
+                "origin": "DAC",
+                "destination": "DXB",
+                "baggage": [
+                  {
+                    "weight": 10,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Checked In"
+                  },
+                  {
+                    "weight": 0,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Carry On"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "metaData": {
+        "info": {
+          "timestamp": "2026-12-15T13:10:22.120450",
+          "apiVersion": "v1",
+          "responseTime": "12.68s"
+        }
+      },
+      "links": {
+        "documentation": "https://documentation.flyghuri.com"
+      }
+    }
+  },
+  "get-booking": {
+    "method": "GET",
+    "path": "/api/v1/flight/get-booking/{bookingId}",
+    "request": null,
+    "response": {
+      "status": "success",
+      "message": "Booking retrieved successfully.",
+      "code": 200,
+      "data": {
+        "bookingId": "FGB-0000000001",
+        "status": "ON_HOLD",
+        "paymentStatus": "UNPAID",
+        "airlinePnr": null,
+        "pnr": "ABC001",
+        "tripType": "ONE WAY",
+        "cabinClass": "ECONOMY",
+        "ticketTimeLimit": null,
+        "ticketIssueDate": null,
+        "createdAt": "2026-12-15T13:10:11.596544",
+        "contact": {
+          "email": "john.doe@example.com",
+          "phoneCode": "880",
+          "phoneNumber": "12345678"
+        },
+        "legs": [
+          {
+            "origin": {
+              "code": "DAC",
+              "airport": "Dhaka Shahjalal International Airport",
+              "city": "Dhaka",
+              "country": "Bangladesh"
+            },
+            "destination": {
+              "code": "DXB",
+              "airport": "Dubai International Airport",
+              "city": "Dubai",
+              "country": "United Arab Emirates"
+            },
+            "departureDateTime": {
+              "date": "2026-12-18",
+              "time": "18:35:00",
+              "localTime": "18:35"
+            },
+            "arrivalDateTime": {
+              "date": "2026-12-19",
+              "time": "00:30:00",
+              "localTime": "00:30"
+            },
+            "segments": [
+              {
+                "marketingAirline": {
+                  "code": "BG",
+                  "name": "Biman Bangladesh Airlines"
+                },
+                "operatingAirline": {
+                  "code": "BG",
+                  "name": "Biman Bangladesh Airlines"
+                },
+                "flightNumber": "247",
+                "aircraft": {
+                  "code": "788",
+                  "model": null
+                },
+                "origin": {
+                  "code": "DAC",
+                  "airport": "Dhaka Shahjalal International Airport",
+                  "city": "Dhaka",
+                  "country": "Bangladesh"
+                },
+                "destination": {
+                  "code": "DXB",
+                  "airport": "Dubai International Airport",
+                  "city": "Dubai",
+                  "country": "United Arab Emirates"
+                },
+                "departureDateTime": {
+                  "date": "2026-12-18",
+                  "time": "18:35:00",
+                  "localTime": "18:35"
+                },
+                "arrivalDateTime": {
+                  "date": "2026-12-19",
+                  "time": "00:30:00",
+                  "localTime": "00:30"
+                },
+                "originTerminal": "-",
+                "destinationTerminal": "-",
+                "bookingClass": "K",
+                "cabin": "Economy",
+                "flightTime": 475
+              }
+            ]
+          }
+        ],
+        "passengerFares": [
+          {
+            "currency": "BDT",
+            "baseFareAmount": 32739,
+            "taxAmount": 10705,
+            "commission": 1964,
+            "ait": 130,
+            "totalAmount": 41610,
+            "passengerType": "ADT"
+          },
+          {
+            "currency": "BDT",
+            "baseFareAmount": 24585,
+            "taxAmount": 8705,
+            "commission": 1475,
+            "ait": 100,
+            "totalAmount": 31915,
+            "passengerType": "CHD"
+          },
+          {
+            "currency": "BDT",
+            "baseFareAmount": 24585,
+            "taxAmount": 6705,
+            "commission": 1475,
+            "ait": 94,
+            "totalAmount": 29909,
+            "passengerType": "KID"
+          },
+          {
+            "currency": "BDT",
+            "baseFareAmount": 8154,
+            "taxAmount": 2843,
+            "commission": 489,
+            "ait": 33,
+            "totalAmount": 10541,
+            "passengerType": "INF"
+          }
+        ],
+        "totalFare": {
+          "currency": "BDT",
+          "baseFareAmount": 90063,
+          "taxAmount": 28958,
+          "commission": 5403,
+          "ait": 357,
+          "totalAmount": 113975
+        },
+        "travelers": [
+          {
+            "title": "MR",
+            "firstName": "JOHN",
+            "lastName": "DOE",
+            "gender": "MALE",
+            "dateOfBirth": "1990-01-04",
+            "travelerType": "ADT",
+            "nationality": "BD",
+            "passportNumber": "A00000001",
+            "passportExpiryDate": "2030-01-01",
+            "ticketNumber": null,
+            "ssr": [
+              {
+                "origin": "DAC",
+                "destination": "DXB",
+                "baggage": [
+                  {
+                    "weight": 30,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Checked In"
+                  },
+                  {
+                    "weight": 7,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Carry On"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "MR",
+            "firstName": "ALEX",
+            "lastName": "MORGAN",
+            "gender": "MALE",
+            "dateOfBirth": "2016-10-10",
+            "travelerType": "CHD",
+            "nationality": "BD",
+            "passportNumber": "A00000002",
+            "passportExpiryDate": "2030-01-01",
+            "ticketNumber": null,
+            "ssr": [
+              {
+                "origin": "DAC",
+                "destination": "DXB",
+                "baggage": [
+                  {
+                    "weight": 30,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Checked In"
+                  },
+                  {
+                    "weight": 7,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Carry On"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "MR",
+            "firstName": "OLIVER",
+            "lastName": "SMITH",
+            "gender": "MALE",
+            "dateOfBirth": "2022-01-02",
+            "travelerType": "KID",
+            "nationality": "BD",
+            "passportNumber": "A00000003",
+            "passportExpiryDate": "2030-01-01",
+            "ticketNumber": null,
+            "ssr": [
+              {
+                "origin": "DAC",
+                "destination": "DXB",
+                "baggage": [
+                  {
+                    "weight": 30,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Checked In"
+                  },
+                  {
+                    "weight": 7,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Carry On"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "MR",
+            "firstName": "LIAM",
+            "lastName": "ANDERSON",
+            "gender": "MALE",
+            "dateOfBirth": "2025-01-02",
+            "travelerType": "INF",
+            "nationality": "BD",
+            "passportNumber": "A00000004",
+            "passportExpiryDate": "2030-01-01",
+            "ticketNumber": null,
+            "ssr": [
+              {
+                "origin": "DAC",
+                "destination": "DXB",
+                "baggage": [
+                  {
+                    "weight": 10,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Checked In"
+                  },
+                  {
+                    "weight": 0,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Carry On"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "metaData": {
+        "info": {
+          "timestamp": "2026-12-15T13:10:41.988020",
+          "apiVersion": "v1",
+          "responseTime": "83.12ms"
+        }
+      },
+      "links": {
+        "documentation": "https://documentation.flyghuri.com"
+      }
+    }
+  },
+  "ticket-issue": {
+    "method": "POST",
+    "path": "/api/v1/flight/ticket-issue/{bookingId}",
+    "request": {
+      "pay_from": "cash"
+    },
+    "response": {
+      "status": "success",
+      "message": "Ticket has been issued successfully.",
+      "code": 200,
+      "data": [
+        {
+          "title": "MR",
+          "firstName": "JOHN",
+          "lastName": "DOE",
+          "gender": "MALE",
+          "dateOfBirth": "1990-01-04",
+          "travelerType": "ADT",
+          "nationality": "BD",
+          "passportNumber": "A00000001",
+          "passportExpiryDate": "2030-01-01",
+          "ticketNumber": "9990000000001",
+          "ssr": [
+            {
+              "origin": "DAC",
+              "destination": "DXB",
+              "baggage": [
+                {
+                  "weight": 30,
+                  "pieceCount": 1,
+                  "unit": "kg",
+                  "baggageType": "Checked In"
+                },
+                {
+                  "weight": 7,
+                  "pieceCount": 1,
+                  "unit": "kg",
+                  "baggageType": "Carry On"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "MR",
+          "firstName": "ALEX",
+          "lastName": "MORGAN",
+          "gender": "MALE",
+          "dateOfBirth": "2016-10-10",
+          "travelerType": "CHD",
+          "nationality": "BD",
+          "passportNumber": "A00000002",
+          "passportExpiryDate": "2030-01-01",
+          "ticketNumber": "9990000000002",
+          "ssr": [
+            {
+              "origin": "DAC",
+              "destination": "DXB",
+              "baggage": [
+                {
+                  "weight": 30,
+                  "pieceCount": 1,
+                  "unit": "kg",
+                  "baggageType": "Checked In"
+                },
+                {
+                  "weight": 7,
+                  "pieceCount": 1,
+                  "unit": "kg",
+                  "baggageType": "Carry On"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "MR",
+          "firstName": "OLIVER",
+          "lastName": "SMITH",
+          "gender": "MALE",
+          "dateOfBirth": "2022-01-02",
+          "travelerType": "KID",
+          "nationality": "BD",
+          "passportNumber": "A00000003",
+          "passportExpiryDate": "2030-01-01",
+          "ticketNumber": "9990000000003",
+          "ssr": [
+            {
+              "origin": "DAC",
+              "destination": "DXB",
+              "baggage": [
+                {
+                  "weight": 30,
+                  "pieceCount": 1,
+                  "unit": "kg",
+                  "baggageType": "Checked In"
+                },
+                {
+                  "weight": 7,
+                  "pieceCount": 1,
+                  "unit": "kg",
+                  "baggageType": "Carry On"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "MR",
+          "firstName": "LIAM",
+          "lastName": "ANDERSON",
+          "gender": "MALE",
+          "dateOfBirth": "2025-01-02",
+          "travelerType": "INF",
+          "nationality": "BD",
+          "passportNumber": "A00000004",
+          "passportExpiryDate": "2030-01-01",
+          "ticketNumber": "9990000000004",
+          "ssr": [
+            {
+              "origin": "DAC",
+              "destination": "DXB",
+              "baggage": [
+                {
+                  "weight": 10,
+                  "pieceCount": 1,
+                  "unit": "kg",
+                  "baggageType": "Checked In"
+                },
+                {
+                  "weight": 0,
+                  "pieceCount": 1,
+                  "unit": "kg",
+                  "baggageType": "Carry On"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metaData": {
+        "info": {
+          "timestamp": "2026-12-15T13:12:15.146182",
+          "apiVersion": "v1",
+          "responseTime": "18.28s"
+        }
+      },
+      "links": {
+        "documentation": "https://documentation.flyghuri.com"
+      }
+    }
+  },
+  "cancel": {
+    "method": "POST",
+    "path": "/api/v1/flight/cancel/{bookingId}",
+    "request": null,
+    "response": {
+      "status": "success",
+      "message": "Booking cancelled successfully.",
+      "code": 200,
+      "data": {
+        "status": "CANCELLED"
+      },
+      "metaData": {
+        "info": {
+          "timestamp": "2026-12-15T13:23:46.909675",
+          "apiVersion": "v1",
+          "responseTime": "5.73s"
+        }
+      },
+      "links": {
+        "documentation": "https://documentation.flyghuri.com"
+      }
+    }
+  },
+  "reprice": {
+    "method": "POST",
+    "path": "/api/v1/flight/reprice/{bookingId}",
+    "request": null,
+    "response": {
+      "status": "success",
+      "message": "Booking repriced successfully.",
+      "code": 200,
+      "data": {
+        "bookingId": "FGB-0000000002",
+        "priceChange": true,
+        "passengerFares": [
+          {
+            "currency": "BDT",
+            "baseFareAmount": 32739,
+            "taxAmount": 10705,
+            "commission": 1964,
+            "ait": 130,
+            "totalAmount": 41610,
+            "passengerType": "ADT"
+          },
+          {
+            "currency": "BDT",
+            "baseFareAmount": 24585,
+            "taxAmount": 8705,
+            "commission": 1475,
+            "ait": 100,
+            "totalAmount": 31915,
+            "passengerType": "CHD"
+          },
+          {
+            "currency": "BDT",
+            "baseFareAmount": 24585,
+            "taxAmount": 6705,
+            "commission": 1475,
+            "ait": 94,
+            "totalAmount": 29909,
+            "passengerType": "KID"
+          },
+          {
+            "currency": "BDT",
+            "baseFareAmount": 8154,
+            "taxAmount": 2843,
+            "commission": 489,
+            "ait": 33,
+            "totalAmount": 10541,
+            "passengerType": "INF"
+          }
+        ],
+        "totalFare": {
+          "currency": "BDT",
+          "baseFareAmount": 90063,
+          "taxAmount": 28958,
+          "commission": 5403,
+          "ait": 357,
+          "totalAmount": 113975
+        }
+      },
+      "metaData": {
+        "info": {
+          "timestamp": "2026-12-15T13:31:20.238223",
+          "apiVersion": "v1",
+          "responseTime": "25.55s"
+        }
+      },
+      "links": {
+        "documentation": "https://documentation.flyghuri.com"
+      }
+    }
+  },
+  "pnr-split": {
+    "method": "POST",
+    "path": "/api/v1/flight/pnr-split/{bookingId}",
+    "request": {
+      "passengers": [
+        "MR OLIVER SMITH"
+      ]
+    },
+    "response": {
+      "status": "success",
+      "message": "PNR has been successfully split.",
+      "code": 200,
+      "data": {
+        "motherBookingId": "FGB-0000000003",
+        "motherPnr": "ABC002",
+        "bookingId": "FGB-0000000004",
+        "pnr": "ABC003",
+        "travelers": [
+          {
+            "title": "MR",
+            "firstName": "OLIVER",
+            "lastName": "SMITH",
+            "gender": "MALE",
+            "dateOfBirth": "2022-01-02",
+            "travelerType": "KID",
+            "nationality": "BD",
+            "passportNumber": "A00000005",
+            "passportExpiryDate": "2030-01-01",
+            "ticketNumber": "9990000000005",
+            "ssr": [
+              {
+                "origin": "DAC",
+                "destination": "DXB",
+                "baggage": [
+                  {
+                    "weight": 30,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Checked In"
+                  },
+                  {
+                    "weight": 7,
+                    "pieceCount": 1,
+                    "unit": "kg",
+                    "baggageType": "Carry On"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "metaData": {
+        "info": {
+          "timestamp": "2026-12-15T13:41:18.030330",
+          "apiVersion": "v1",
+          "responseTime": "7.73s"
+        }
+      },
+      "links": {
+        "documentation": "https://documentation.flyghuri.com"
+      }
+    }
+  },
+  "ticket-refund": {
+    "method": "POST",
+    "path": "/api/v1/flight/ticket-refund/{bookingId}",
+    "request": {
+      "passengers": [
+        "MR JOHN DOE"
+      ],
+      "confirm": true
+    },
+    "response": {
+      "status": "success",
+      "message": "Ticket refund has been submitted and is being processed.",
+      "code": 200,
+      "data": {
+        "bookingId": "FGB-0000000005",
+        "requestId": "RF-0000000001",
+        "status": "PENDING"
+      },
+      "metaData": {
+        "info": {
+          "timestamp": "2026-12-15T13:51:14.260248",
+          "apiVersion": "v1",
+          "responseTime": "21.26s"
+        }
+      },
+      "links": {
+        "documentation": "https://documentation.flyghuri.com"
+      }
+    }
+  },
+  "void": {
+    "method": "POST",
+    "path": "/api/v1/flight/void/{bookingId}",
+    "request": {
+      "passengers": [
+        "MR JOHN DOE",
+        "MR ALEX MORGAN",
+        "MR OLIVER SMITH",
+        "MR LIAM ANDERSON"
+      ]
+    },
+    "response": {
+      "status": "success",
+      "message": "Ticket void has been submitted and is being processed.",
+      "code": 200,
+      "data": {
+        "bookingId": "FGB-0000000001",
+        "requestId": "VOD-0000000001",
+        "status": "PENDING"
+      },
+      "metaData": {
+        "info": {
+          "timestamp": "2026-12-15T13:17:56.570235",
+          "apiVersion": "v1",
+          "responseTime": "13.90s"
+        }
+      },
+      "links": {
+        "documentation": "https://documentation.flyghuri.com"
+      }
+    }
+  }
+}
