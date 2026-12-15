@@ -1,0 +1,100 @@
+name: Deploy Documentation to EC2
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch: # Allows a manual run from the Actions tab
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-documentation
+  cancel-in-progress: false
+
+env:
+  SITE_URL: https://documentation.flyghuri.com
+  # Public values, built into the site. Never put secrets or the API addresses here.
+  VITE_GITHUB_URL: https://github.com/flyghuri/api-documentation
+  VITE_WHATSAPP_URL: https://wa.me/8801304006655
+  VITE_BASE_PATH: /
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Build
+        run: |
+          npm ci
+          npm run build
+          tar -czf documentation.tar.gz -C dist .
+
+      - name: Upload build to EC2
+        uses: appleboy/scp-action@v0.1.4
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          port: 22
+          source: documentation.tar.gz
+          target: /tmp/documentation-deploy
+
+      - name: Publish on EC2
+        uses: appleboy/ssh-action@v0.1.7
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          port: 22
+          script: |
+            set -e
+            PROJECT_PATH="/var/www/documentation"
+
+            # Unpack next to the live site, then swap, so visitors never see a half-copied build
+            sudo rm -rf "$PROJECT_PATH/dist-next" "$PROJECT_PATH/dist-old"
+            sudo mkdir -p "$PROJECT_PATH/dist-next"
+            sudo tar -xzf /tmp/documentation-deploy/documentation.tar.gz -C "$PROJECT_PATH/dist-next"
+            sudo test -f "$PROJECT_PATH/dist-next/index.html"
+            sudo chown -R www-data:www-data "$PROJECT_PATH/dist-next"
+            sudo chmod -R u=rwX,go=rX "$PROJECT_PATH/dist-next"
+
+            if [ -d "$PROJECT_PATH/dist" ]; then sudo mv "$PROJECT_PATH/dist" "$PROJECT_PATH/dist-old"; fi
+            sudo mv "$PROJECT_PATH/dist-next" "$PROJECT_PATH/dist"
+            sudo rm -rf "$PROJECT_PATH/dist-old" /tmp/documentation-deploy
+
+      - name: Check the live site
+        run: |
+          # The script name changes with each build, so this proves the new version is being served
+          SCRIPT=$(grep -oE 'assets/index-[^"]+\.js' dist/index.html | head -1)
+          curl -fsS --retry 5 --retry-delay 3 --retry-all-errors "$SITE_URL/" | grep -qF "$SCRIPT"
+          curl -fsS -o /dev/null "$SITE_URL/$SCRIPT"
+          curl -fsS -o /dev/null "$SITE_URL/flight/search"
+
+      - name: Slack notification
+        if: always()
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ -z "$SLACK_WEBHOOK_URL" ]; then
+            echo "SLACK_WEBHOOK_URL is not set, skipping."
+            exit 0
+          fi
+          if [ "$JOB_STATUS" = "success" ]; then TITLE="✅ *Documentation Deployment Succeeded*"; else TITLE="❌ *Documentation Deployment Failed*"; fi
+          COMMIT="<https://github.com/$GITHUB_REPOSITORY/commit/$GITHUB_SHA|${GITHUB_SHA:0:7}>"
+          RUN="<https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID|View log>"
+          TEXT=$(printf '%s\n*Environment:* Production\n*Branch:* %s\n*Commit:* %s\n*Deployed by:* %s\n*URL:* %s\n%s' \
+            "$TITLE" "$GITHUB_REF_NAME" "$COMMIT" "$GITHUB_ACTOR" "$SITE_URL" "$RUN")
+          jq -n --arg text "$TEXT" '{text: $text}' |
+            curl -fsS -X POST -H 'Content-type: application/json' --data @- "$SLACK_WEBHOOK_URL"

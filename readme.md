@@ -78,10 +78,41 @@ The page, its route, search results and code samples are created from these.
 
 ## Deploy it
 
-Run `npm run build` and upload `dist/` to any static host. Serve `index.html` for unknown paths, otherwise reloading a page returns a 404. For nginx:
+Every push to `main` deploys to <https://documentation.flyghuri.com> through `.github/workflows/deploy.yml`. GitHub builds the site, uploads it to the server, replaces `/var/www/documentation/dist`, checks the live site and posts the result to Slack. If the build fails, the live site is not touched. To deploy without a push, run the workflow from the **Actions** tab.
+
+The workflow needs these repository secrets, under **Settings → Secrets and variables → Actions**. They are the same names `print-service` uses.
+
+| Secret | Value |
+| --- | --- |
+| `EC2_HOST` | Server address |
+| `EC2_USER` | SSH user, with passwordless `sudo` |
+| `EC2_SSH_KEY` | Private SSH key of that user |
+| `SLACK_WEBHOOK_URL` | Slack webhook. Optional: without it, the message is skipped. |
+
+The `VITE_` settings for production are in the `env` section of the workflow, not in `.env`.
+
+### Server setup
+
+Needed once. nginx must serve `index.html` for unknown paths, otherwise reloading a page returns a 404:
 
 ```nginx
-location / {
-  try_files $uri /index.html;
+server {
+    listen 80;
+    server_name documentation.flyghuri.com;
+
+    root /var/www/documentation/dist;
+    index index.html;
+
+    location /assets/ {
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+    }
+
+    location / {
+        try_files $uri /index.html;
+        add_header Cache-Control "no-cache";
+    }
 }
 ```
+
+Then turn on HTTPS with `certbot --nginx -d documentation.flyghuri.com`.
